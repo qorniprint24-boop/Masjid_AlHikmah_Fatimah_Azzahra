@@ -2,7 +2,7 @@
 <html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Masjid Jami' Al-Hikmah Fatimah Az-zahra</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -72,12 +72,28 @@
       animation: logoFloat 3.6s ease-in-out infinite;
       will-change: transform;
     }
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+      overscroll-behavior-y: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    section[id], footer[id] {
+      scroll-margin-top: 84px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+    .safe-top { padding-top: env(safe-area-inset-top); }
+    @media (max-width: 767px) {
+      input, select, textarea { font-size: 16px !important; }
+    }
   </style>
 </head>
 <body class="bg-[#faf8f4] text-slate-800 font-sans antialiased selection:bg-emerald-700 selection:text-white">
 
   <!-- ===================== TOAST NOTIFICATION ===================== -->
-  <div id="toast" class="fixed bottom-6 right-6 z-[100] hidden items-center gap-3 bg-emerald-950 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-gold-500/30 transition-all duration-300">
+  <div id="toast" class="fixed bottom-20 md:bottom-6 inset-x-4 md:inset-x-auto md:right-6 z-[100] hidden items-center gap-3 bg-emerald-950 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-gold-500/30 transition-all duration-300">
     <i data-lucide="check-circle-2" class="w-5 h-5 text-gold-400 shrink-0"></i>
     <span id="toast-msg" class="text-sm font-medium"></span>
   </div>
@@ -86,7 +102,7 @@
   <div id="public-view">
 
     <!-- NAVBAR -->
-    <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 glass-light">
+    <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 glass-light safe-top">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         <a href="#beranda" class="flex items-center gap-3 group">
           <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-800 to-emerald-950 flex items-center justify-center shadow-lg shadow-emerald-900/20 border border-gold-500/30 group-hover:scale-105 transition overflow-hidden">
@@ -94,7 +110,7 @@
             <i data-lucide="moon-star" class="w-5 h-5 text-gold-400 hidden"></i>
           </div>
           <div class="leading-tight">
-            <p class="font-serif font-bold text-emerald-950 text-base sm:text-lg tracking-tight">Al-Hikmah Fatimah Az-zahra</p>
+            <p class="font-serif font-bold text-emerald-950 text-sm sm:text-lg tracking-tight truncate max-w-[190px] sm:max-w-none">Al-Hikmah Fatimah Az-zahra</p>
             <p class="text-[11px] font-medium text-gold-600 tracking-widest uppercase">Masjid Jami'</p>
           </div>
         </a>
@@ -232,12 +248,12 @@
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emerald-950">Jadwal Petugas Ibadah</h2>
           <p class="text-sm text-slate-500 mt-1">Imam, Khatib, Bilal, Muadzin, dan Pengisi Kajian Rutin</p>
         </div>
-        <div class="flex flex-wrap gap-2" id="petugas-filters">
-          <button onclick="setPetugasFilter('Semua')" class="petugas-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-950 text-white transition" data-cat="Semua">Semua</button>
-          <button onclick="setPetugasFilter('Shalat Jum\'at')" class="petugas-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="Shalat Jum'at">Shalat Jum'at</button>
-          <button onclick="setPetugasFilter('Tarawih')" class="petugas-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="Tarawih">Tarawih</button>
-          <button onclick="setPetugasFilter('Idul Fitri/Idul Adha')" class="petugas-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="Idul Fitri/Idul Adha">Idul Fitri / Adha</button>
-          <button onclick="setPetugasFilter('Kajian Rutin')" class="petugas-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="Kajian Rutin">Kajian Rutin</button>
+        <div class="flex flex-nowrap md:flex-wrap overflow-x-auto no-scrollbar gap-2 pb-1 -mx-4 px-4 md:mx-0 md:px-0" id="petugas-filters">
+          <button onclick="setPetugasFilter('Semua')" class="petugas-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-950 text-white transition" data-cat="Semua">Semua</button>
+          <button onclick="setPetugasFilter('Shalat Jum\'at')" class="petugas-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="Shalat Jum'at">Shalat Jum'at</button>
+          <button onclick="setPetugasFilter('Tarawih')" class="petugas-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="Tarawih">Tarawih</button>
+          <button onclick="setPetugasFilter('Idul Fitri/Idul Adha')" class="petugas-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="Idul Fitri/Idul Adha">Idul Fitri / Adha</button>
+          <button onclick="setPetugasFilter('Kajian Rutin')" class="petugas-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="Kajian Rutin">Kajian Rutin</button>
         </div>
       </div>
       <div id="petugas-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
@@ -250,11 +266,11 @@
           <p class="text-xs font-bold uppercase tracking-widest text-gold-600 mb-2">Kegiatan & Dakwah</p>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emerald-950">Agenda Kajian & Program</h2>
         </div>
-        <div class="flex flex-wrap gap-2" id="agenda-filters">
-          <button onclick="setAgendaFilter('Semua')" class="agenda-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-950 text-white transition" data-cat="Semua">Semua</button>
-          <button onclick="setAgendaFilter('Kajian Rutin')" class="agenda-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="Kajian Rutin">Kajian Rutin</button>
-          <button onclick="setAgendaFilter('Tabligh Akbar')" class="agenda-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="Tabligh Akbar">Tabligh Akbar</button>
-          <button onclick="setAgendaFilter('Sosial')" class="agenda-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="Sosial">Sosial</button>
+        <div class="flex flex-nowrap md:flex-wrap overflow-x-auto no-scrollbar gap-2 pb-1 -mx-4 px-4 md:mx-0 md:px-0" id="agenda-filters">
+          <button onclick="setAgendaFilter('Semua')" class="agenda-filter-btn shrink-0 px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-950 text-white transition" data-cat="Semua">Semua</button>
+          <button onclick="setAgendaFilter('Kajian Rutin')" class="agenda-filter-btn shrink-0 px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="Kajian Rutin">Kajian Rutin</button>
+          <button onclick="setAgendaFilter('Tabligh Akbar')" class="agenda-filter-btn shrink-0 px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="Tabligh Akbar">Tabligh Akbar</button>
+          <button onclick="setAgendaFilter('Sosial')" class="agenda-filter-btn shrink-0 px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="Sosial">Sosial</button>
         </div>
       </div>
       <div id="agenda-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
@@ -269,12 +285,12 @@
             <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emerald-950">Galeri Kegiatan Masjid</h2>
             <p class="text-sm text-slate-500 mt-1">Kumpulan foto kajian, bakti sosial, hari besar Islam, dan gotong royong jamaah.</p>
           </div>
-          <div class="flex flex-wrap gap-2" id="galeri-filters">
-            <button onclick="setGaleriFilter('Semua')" class="galeri-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-950 text-white transition" data-cat="Semua">Semua</button>
-            <button onclick="setGaleriFilter('Kajian')" class="galeri-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="Kajian">Kajian</button>
-            <button onclick="setGaleriFilter('Sosial')" class="galeri-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="Sosial">Sosial</button>
-            <button onclick="setGaleriFilter('PHBI')" class="galeri-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="PHBI">PHBI</button>
-            <button onclick="setGaleriFilter('Fasilitas')" class="galeri-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="Fasilitas">Fasilitas</button>
+          <div class="flex flex-nowrap md:flex-wrap overflow-x-auto no-scrollbar gap-2 pb-1 -mx-4 px-4 md:mx-0 md:px-0" id="galeri-filters">
+            <button onclick="setGaleriFilter('Semua')" class="galeri-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-950 text-white transition" data-cat="Semua">Semua</button>
+            <button onclick="setGaleriFilter('Kajian')" class="galeri-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="Kajian">Kajian</button>
+            <button onclick="setGaleriFilter('Sosial')" class="galeri-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="Sosial">Sosial</button>
+            <button onclick="setGaleriFilter('PHBI')" class="galeri-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="PHBI">PHBI</button>
+            <button onclick="setGaleriFilter('Fasilitas')" class="galeri-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="Fasilitas">Fasilitas</button>
           </div>
         </div>
         <div id="galeri-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
@@ -411,7 +427,28 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="bg-emerald-950 text-emerald-100/80 py-12 border-t border-gold-500/20">
+    <!-- Android Bottom Navigation Bar -->
+    <nav aria-label="Navigasi Bawah Android" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-emerald-950/95 backdrop-blur-md border-t border-gold-500/25 safe-bottom">
+      <div class="grid grid-cols-5 text-[10px] font-semibold text-emerald-100/75">
+        <a href="#beranda" class="flex flex-col items-center justify-center py-2.5 gap-1 hover:text-gold-300 active:bg-white/10">
+          <i data-lucide="home" class="w-4 h-4"></i><span>Beranda</span>
+        </a>
+        <a href="#jadwal-sholat" class="flex flex-col items-center justify-center py-2.5 gap-1 hover:text-gold-300 active:bg-white/10">
+          <i data-lucide="clock" class="w-4 h-4"></i><span>Sholat</span>
+        </a>
+        <a href="#galeri" class="flex flex-col items-center justify-center py-2.5 gap-1 hover:text-gold-300 active:bg-white/10">
+          <i data-lucide="images" class="w-4 h-4"></i><span>Galeri</span>
+        </a>
+        <a href="#kas" class="flex flex-col items-center justify-center py-2.5 gap-1 hover:text-gold-300 active:bg-white/10">
+          <i data-lucide="wallet" class="w-4 h-4"></i><span>Kas</span>
+        </a>
+        <a href="#donasi" class="flex flex-col items-center justify-center py-2.5 gap-1 text-gold-300 active:bg-white/10">
+          <i data-lucide="heart-handshake" class="w-4 h-4"></i><span>Donasi</span>
+        </a>
+      </div>
+    </nav>
+
+    <footer class="bg-emerald-950 text-emerald-100/80 pt-12 pb-24 md:pb-12 border-t border-gold-500/20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-gold-500/20 flex items-center justify-center">
@@ -575,7 +612,7 @@
         </header>
 
         <!-- Mobile Admin Tabs -->
-        <div class="lg:hidden flex overflow-x-auto gap-2 px-4 py-3 bg-white border-b border-slate-200">
+        <div class="lg:hidden flex overflow-x-auto no-scrollbar gap-2 px-4 py-3 bg-white border-b border-slate-200 sticky top-16 z-20">
           <button onclick="switchAdminTab('kas')" class="admin-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-950 text-white" data-tab="kas">Kas</button>
           <button onclick="switchAdminTab('petugas')" class="admin-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600" data-tab="petugas">Petugas</button>
           <button onclick="switchAdminTab('pengurus')" class="admin-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600" data-tab="pengurus">Pengurus</button>
@@ -586,7 +623,7 @@
           <button onclick="switchAdminTab('pesan')" class="admin-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600" data-tab="pesan">Pesan</button>
         </div>
 
-        <div class="p-4 sm:p-8 flex-1 max-w-6xl w-full mx-auto space-y-6">
+        <div class="p-4 sm:p-8 pb-20 flex-1 max-w-6xl w-full mx-auto space-y-6 safe-bottom">
 
           <!-- TAB: KAS -->
           <div id="tab-kas" class="admin-tab space-y-6">
@@ -871,7 +908,7 @@
     const BACKUP_KEYS = ['sholat', 'petugas', 'pengurus', 'agenda', 'galeri', 'kas', 'banks', 'pesan'];
 
     // Isi dengan URL Web App hasil deploy Kode.gs
-    const API_URL = 'https://script.google.com/macros/s/GANTI_DENGAN_URL_ANDA/exechttps://script.google.com/macros/s/AKfycbzcdat0bJt9CxgzvQTSwdMdGVit3UPsqWNBZobdvi2UHlz4J0rBjCDRU4jdFpUH-qvb/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzcdat0bJt9CxgzvQTSwdMdGVit3UPsqWNBZobdvi2UHlz4J0rBjCDRU4jdFpUH-qvb/exec';
     const API_TOKEN = ''; // Samakan dengan WRITE_TOKEN di Kode.gs jika dipakai
 
     function makeSampleSvgDataUri(title, subtitle, accent) {
