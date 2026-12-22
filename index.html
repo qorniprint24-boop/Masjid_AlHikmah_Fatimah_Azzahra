@@ -64,6 +64,14 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-slide-up { animation: slideUp 0.35s ease-out forwards; }
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .logo-floating {
+      animation: logoFloat 3.6s ease-in-out infinite;
+      will-change: transform;
+    }
   </style>
 </head>
 <body class="bg-[#faf8f4] text-slate-800 font-sans antialiased selection:bg-emerald-700 selection:text-white">
@@ -81,8 +89,9 @@
     <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 glass-light">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         <a href="#beranda" class="flex items-center gap-3 group">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-800 to-emerald-950 flex items-center justify-center shadow-lg shadow-emerald-900/20 border border-gold-500/30 group-hover:scale-105 transition">
-            <i data-lucide="moon-star" class="w-5 h-5 text-gold-400"></i>
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-800 to-emerald-950 flex items-center justify-center shadow-lg shadow-emerald-900/20 border border-gold-500/30 group-hover:scale-105 transition overflow-hidden">
+            <img src="logo-dkm.png" alt="Logo DKM" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="w-9 h-9 object-contain" />
+            <i data-lucide="moon-star" class="w-5 h-5 text-gold-400 hidden"></i>
           </div>
           <div class="leading-tight">
             <p class="font-serif font-bold text-emerald-950 text-base sm:text-lg tracking-tight">Al-Hikmah Fatimah Az-zahra</p>
@@ -91,14 +100,15 @@
         </a>
 
         <nav class="hidden md:flex items-center gap-1 lg:gap-1.5">
-          <a href="#beranda" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-emerald-900 hover:bg-emerald-50 transition">Beranda</a>
-          <a href="#jadwal-sholat" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-emerald-900 hover:bg-emerald-50 transition">Sholat</a>
-          <a href="#petugas" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-emerald-900 hover:bg-emerald-50 transition">Petugas</a>
-          <a href="#agenda" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-emerald-900 hover:bg-emerald-50 transition">Agenda</a>
-          <a href="#pengurus" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-emerald-900 hover:bg-emerald-50 transition">Pengurus</a>
-          <a href="#kas" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-emerald-900 hover:bg-emerald-50 transition">Kas</a>
-          <a href="#donasi" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-emerald-900 hover:bg-emerald-50 transition">Donasi</a>
-          <a href="#kontak" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-emerald-900 hover:bg-emerald-50 transition">Kontak</a>
+          <a href="#beranda" class="px-2.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-emerald-900 hover:bg-emerald-50 transition">Beranda</a>
+          <a href="#jadwal-sholat" class="px-2.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-emerald-900 hover:bg-emerald-50 transition">Sholat</a>
+          <a href="#petugas" class="px-2.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-emerald-900 hover:bg-emerald-50 transition">Petugas</a>
+          <a href="#agenda" class="px-2.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-emerald-900 hover:bg-emerald-50 transition">Agenda</a>
+          <a href="#galeri" class="px-2.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-emerald-900 hover:bg-emerald-50 transition">Galeri</a>
+          <a href="#pengurus" class="px-2.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-emerald-900 hover:bg-emerald-50 transition">Pengurus</a>
+          <a href="#kas" class="px-2.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-emerald-900 hover:bg-emerald-50 transition">Kas</a>
+          <a href="#donasi" class="px-2.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-emerald-900 hover:bg-emerald-50 transition">Donasi</a>
+          <a href="#kontak" class="px-2.5 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-emerald-900 hover:bg-emerald-50 transition">Kontak</a>
         </nav>
 
         <div class="flex items-center gap-2.5">
@@ -118,6 +128,7 @@
         <a href="#jadwal-sholat" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Jadwal Sholat</a>
         <a href="#petugas" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Jadwal Petugas</a>
         <a href="#agenda" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Agenda Kajian</a>
+        <a href="#galeri" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Galeri Kegiatan</a>
         <a href="#pengurus" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Struktur Pengurus</a>
         <a href="#kas" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Laporan Kas</a>
         <a href="#donasi" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-900">Donasi & Infaq</a>
@@ -151,9 +162,9 @@
                 <i data-lucide="users" class="w-4 h-4"></i>
                 <span>Jadwal Petugas</span>
               </a>
-              <a href="#donasi" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl glass-dark text-white font-semibold text-sm hover:bg-white/15 transition">
-                <i data-lucide="heart-handshake" class="w-4 h-4 text-gold-400"></i>
-                <span>Salurkan Infaq</span>
+              <a href="#galeri" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl glass-dark text-white font-semibold text-sm hover:bg-white/15 transition">
+                <i data-lucide="images" class="w-4 h-4 text-gold-400"></i>
+                <span>Galeri Kegiatan</span>
               </a>
             </div>
           </div>
@@ -183,8 +194,8 @@
                   <p id="hero-saldo" class="text-sm sm:text-base font-bold text-gold-300 mt-0.5">Rp 0</p>
                 </div>
                 <div class="border-x border-white/10">
-                  <p class="text-[11px] text-emerald-200/80 uppercase">Agenda Aktif</p>
-                  <p id="hero-agenda-count" class="text-sm sm:text-base font-bold text-white mt-0.5">0</p>
+                  <p class="text-[11px] text-emerald-200/80 uppercase">Foto Galeri</p>
+                  <p id="hero-galeri-count" class="text-sm sm:text-base font-bold text-white mt-0.5">0</p>
                 </div>
                 <div>
                   <p class="text-[11px] text-emerald-200/80 uppercase">Doa Jamaah</p>
@@ -249,8 +260,29 @@
       <div id="agenda-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
+    <!-- GALERI KEGIATAN SECTION -->
+    <section id="galeri" class="py-20 bg-white border-t border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-gold-600 mb-2">Dokumentasi Umat</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emerald-950">Galeri Kegiatan Masjid</h2>
+            <p class="text-sm text-slate-500 mt-1">Kumpulan foto kajian, bakti sosial, hari besar Islam, dan gotong royong jamaah.</p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="galeri-filters">
+            <button onclick="setGaleriFilter('Semua')" class="galeri-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-950 text-white transition" data-cat="Semua">Semua</button>
+            <button onclick="setGaleriFilter('Kajian')" class="galeri-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="Kajian">Kajian</button>
+            <button onclick="setGaleriFilter('Sosial')" class="galeri-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="Sosial">Sosial</button>
+            <button onclick="setGaleriFilter('PHBI')" class="galeri-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="PHBI">PHBI</button>
+            <button onclick="setGaleriFilter('Fasilitas')" class="galeri-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition" data-cat="Fasilitas">Fasilitas</button>
+          </div>
+        </div>
+        <div id="galeri-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
     <!-- STRUKTUR PENGURUS DKM SECTION -->
-    <section id="pengurus" class="py-20 bg-white border-t border-slate-100">
+    <section id="pengurus" class="py-20 bg-[#faf8f4] border-t border-slate-100">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12">
           <p class="text-xs font-bold uppercase tracking-widest text-gold-600 mb-2">Dewan Kemakmuran Masjid</p>
@@ -413,6 +445,27 @@
     </div>
   </div>
 
+  <!-- ===================== GALERI LIGHTBOX MODAL ===================== -->
+  <div id="galeri-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" onclick="if(event.target===this)closeGaleriModal()">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl animate-slide-up">
+      <div class="relative bg-emerald-950 flex items-center justify-center max-h-[65vh] overflow-hidden">
+        <img id="gmodal-img" src="" alt="" class="w-full max-h-[65vh] object-contain" />
+        <button onclick="closeGaleriModal()" class="absolute top-4 right-4 p-2 rounded-full bg-black/50 text-white hover:bg-black/75 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span id="gmodal-kat" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800"></span>
+            <span id="gmodal-tgl" class="text-xs text-slate-400"></span>
+          </div>
+          <h3 id="gmodal-judul" class="font-serif text-xl sm:text-2xl font-bold text-emerald-950"></h3>
+          <p id="gmodal-ket" class="text-sm text-slate-600 mt-2"></p>
+        </div>
+        <button onclick="closeGaleriModal()" class="px-5 py-2.5 rounded-xl bg-emerald-950 text-white font-semibold text-xs hover:bg-emerald-850 transition shrink-0">Tutup</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ===================== ADMIN LOGIN MODAL ===================== -->
   <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl animate-slide-up">
@@ -446,14 +499,24 @@
   <div id="admin-view" class="hidden min-h-screen bg-slate-100">
     <div class="flex min-h-screen">
       <!-- Sidebar -->
-      <aside class="w-64 bg-emerald-950 text-white flex flex-col fixed inset-y-0 left-0 z-30 hidden lg:flex">
-        <div class="p-6 border-b border-white/10 flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gold-500/20 flex items-center justify-center">
-            <i data-lucide="shield-check" class="w-5 h-5 text-gold-400"></i>
+      <aside class="w-64 bg-emerald-950 text-white flex flex-col fixed inset-y-0 left-0 z-30 hidden lg:flex overflow-y-auto custom-scrollbar">
+        <div class="p-5 border-b border-white/10">
+          <div class="logo-floating relative rounded-2xl bg-white/95 p-3 shadow-2xl shadow-black/30 border border-gold-400/50 flex flex-col items-center text-center">
+            <img
+              src="logo-dkm.png"
+              alt="Logo DKM Masjid Jami' Al-Hikmah Fatimah Az-Zahra"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              class="w-24 h-24 object-contain rounded-xl"
+            />
+            <div class="w-16 h-16 rounded-2xl bg-emerald-900 text-gold-400 items-center justify-center hidden">
+              <i data-lucide="moon-star" class="w-8 h-8"></i>
+            </div>
+            <p class="mt-2 font-serif font-bold text-emerald-950 text-xs leading-tight">DKM Al-Hikmah</p>
+            <p class="text-[10px] font-semibold text-gold-600 uppercase tracking-wider">Fatimah Az-Zahra</p>
           </div>
-          <div class="leading-tight">
-            <p class="font-serif font-bold text-base">Panel Admin</p>
-            <p class="text-[11px] text-emerald-300">DKM Al-Hikmah</p>
+          <div class="mt-4 flex items-center justify-between px-1">
+            <span class="text-xs font-semibold text-emerald-200 uppercase tracking-wider">Panel Admin</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-300 font-semibold">DKM</span>
           </div>
         </div>
         <nav class="flex-1 p-4 space-y-1.5">
@@ -468,6 +531,9 @@
           </button>
           <button onclick="switchAdminTab('agenda')" class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-emerald-100/80 hover:bg-white/10" data-tab="agenda">
             <i data-lucide="calendar-days" class="w-4 h-4"></i> Agenda Kajian
+          </button>
+          <button onclick="switchAdminTab('galeri')" class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-emerald-100/80 hover:bg-white/10" data-tab="galeri">
+            <i data-lucide="images" class="w-4 h-4"></i> Galeri Kegiatan
           </button>
           <button onclick="switchAdminTab('sholat')" class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-emerald-100/80 hover:bg-white/10" data-tab="sholat">
             <i data-lucide="clock" class="w-4 h-4"></i> Jadwal Sholat
@@ -490,7 +556,10 @@
       <main class="flex-1 lg:ml-64 min-h-screen flex flex-col">
         <!-- Topbar -->
         <header class="bg-white border-b border-slate-200 px-4 sm:px-8 h-16 flex items-center justify-between gap-3 sticky top-0 z-20">
-          <h1 id="admin-tab-title" class="font-serif font-bold text-lg sm:text-xl text-emerald-950 truncate">Manajemen Laporan Kas</h1>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="logo-dkm.png" alt="Logo DKM" onerror="this.style.display='none';" class="lg:hidden w-8 h-8 object-contain rounded-lg bg-white border border-slate-200 p-0.5 shrink-0" />
+            <h1 id="admin-tab-title" class="font-serif font-bold text-lg sm:text-xl text-emerald-950 truncate">Manajemen Laporan Kas</h1>
+          </div>
           <div class="flex items-center gap-2 shrink-0">
             <button type="button" onclick="exportBackupJSON()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-bold hover:bg-emerald-100 transition">
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
@@ -511,6 +580,7 @@
           <button onclick="switchAdminTab('petugas')" class="admin-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600" data-tab="petugas">Petugas</button>
           <button onclick="switchAdminTab('pengurus')" class="admin-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600" data-tab="pengurus">Pengurus</button>
           <button onclick="switchAdminTab('agenda')" class="admin-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600" data-tab="agenda">Agenda</button>
+          <button onclick="switchAdminTab('galeri')" class="admin-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600" data-tab="galeri">Galeri</button>
           <button onclick="switchAdminTab('sholat')" class="admin-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600" data-tab="sholat">Sholat</button>
           <button onclick="switchAdminTab('donasi')" class="admin-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600" data-tab="donasi">Donasi</button>
           <button onclick="switchAdminTab('pesan')" class="admin-nav-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600" data-tab="pesan">Pesan</button>
@@ -709,6 +779,43 @@
             <div id="admin-agenda-list" class="grid sm:grid-cols-2 gap-4"></div>
           </div>
 
+          <!-- TAB: GALERI KEGIATAN -->
+          <div id="tab-galeri" class="admin-tab hidden space-y-6">
+            <form onsubmit="addGaleri(event)" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/70 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 items-end">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Judul Foto Kegiatan</label>
+                <input id="in-gl-judul" type="text" required placeholder="Contoh: Kajian Subuh Bersama" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Kategori</label>
+                <select id="in-gl-kat" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
+                  <option value="Kajian">Kajian</option>
+                  <option value="Sosial">Sosial</option>
+                  <option value="PHBI">PHBI</option>
+                  <option value="Fasilitas">Fasilitas</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal</label>
+                <input id="in-gl-tgl" type="date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" />
+              </div>
+              <div class="lg:col-span-2">
+                <label class="block text-xs font-bold text-slate-600 mb-1">URL Gambar / Path Repo (atau Upload File di bawah)</label>
+                <input id="in-gl-img" type="text" placeholder="Contoh: galeri/kajian-1.jpg atau https://..." class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Upload Foto (Lokal / Kompres)</label>
+                <input id="in-gl-file" type="file" accept="image/*" onchange="handleGaleriFileUpload(event)" class="w-full text-xs text-slate-600 file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-900 hover:file:bg-emerald-100" />
+              </div>
+              <div class="sm:col-span-2 lg:col-span-3">
+                <label class="block text-xs font-bold text-slate-600 mb-1">Keterangan Singkat</label>
+                <input id="in-gl-ket" type="text" placeholder="Catatan singkat kegiatan..." class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" />
+              </div>
+              <button type="submit" class="sm:col-span-2 lg:col-span-3 py-2.5 rounded-xl bg-emerald-950 text-white font-semibold text-sm hover:bg-emerald-850 transition">+ Tambah Foto ke Galeri</button>
+            </form>
+            <div id="admin-galeri-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+
           <!-- TAB: SHOLAT -->
           <div id="tab-sholat" class="admin-tab hidden">
             <form onsubmit="saveSholat(event)" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/70 space-y-5">
@@ -749,12 +856,32 @@
 
   <!-- ===================== JAVASCRIPT ===================== -->
   <script>
-    const STORAGE_KEY = 'masjid_alhikmah_data_v3';
-    const BACKUP_KEYS = ['sholat', 'petugas', 'pengurus', 'agenda', 'kas', 'banks', 'pesan'];
+    const STORAGE_KEY = 'masjid_alhikmah_data_v4';
+    const BACKUP_KEYS = ['sholat', 'petugas', 'pengurus', 'agenda', 'galeri', 'kas', 'banks', 'pesan'];
 
     // Isi dengan URL Web App hasil deploy Kode.gs
-    const API_URL = 'https://script.google.com/macros/s/GANTI_DENGAN_URL_ANDA/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzVvg8RpLKWbePgUsOyKUoec7rH5or7J5YvlmPHRc4zjE0CzsXT8raXtA95A5zyibGg/exec';
     const API_TOKEN = ''; // Samakan dengan WRITE_TOKEN di Kode.gs jika dipakai
+
+    function makeSampleSvgDataUri(title, subtitle, accent) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#021f18"/>
+            <stop offset="100%" stop-color="#054434"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="500" fill="url(#bg)"/>
+        <circle cx="670" cy="95" r="130" fill="${accent}" fill-opacity="0.16"/>
+        <circle cx="120" cy="430" r="150" fill="${accent}" fill-opacity="0.12"/>
+        <rect x="44" y="44" width="712" height="412" rx="24" fill="none" stroke="${accent}" stroke-opacity="0.45" stroke-width="2"/>
+        <text x="80" y="190" fill="#f5d78e" font-family="Georgia, serif" font-size="22" letter-spacing="3">DOKUMENTASI DKM AL-HIKMAH</text>
+        <text x="80" y="255" fill="#ffffff" font-family="Georgia, serif" font-size="40" font-weight="bold">${title}</text>
+        <text x="80" y="308" fill="#d1fae5" font-family="sans-serif" font-size="22">${subtitle}</text>
+        <text x="80" y="412" fill="#e8c166" font-family="sans-serif" font-size="16">Masjid Jami' Al-Hikmah Fatimah Az-zahra</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
 
     const defaultData = {
       sholat: [
@@ -785,6 +912,32 @@
         { id: 2, judul: 'Tabligh Akbar Akhir Tahun', kat: 'Tabligh Akbar', ust: 'KH. Abdullah Gymnastiar', tanggal: '2026-12-28', waktu: '08:30 WIB', desc: 'Muhasabah dan penguatan ukhuwah Islamiyah menyongsong tahun baru dengan penuh keberkahan.' },
         { id: 3, judul: 'Santunan Yatim & Dhuafa', kat: 'Sosial', ust: 'Pengurus DKM & Remaja Masjid', tanggal: '2027-01-03', waktu: '09:00 WIB', desc: 'Penyaluran paket sembako dan santunan bulanan bagi anak yatim serta kaum dhuafa sekitar masjid.' },
       ],
+      galeri: [
+        {
+          id: 1,
+          judul: "Kajian Tafsir Ba'da Maghrib",
+          kat: 'Kajian',
+          tanggal: '2026-12-12',
+          img: makeSampleSvgDataUri("Kajian Tafsir Al-Qur'an", 'Majelis Ilmu Jamaah Rutin', '#d4a644'),
+          ket: 'Suasana kajian rutin bersama jamaah bapak dan ibu.'
+        },
+        {
+          id: 2,
+          judul: 'Santunan Yatim & Dhuafa',
+          kat: 'Sosial',
+          tanggal: '2026-12-15',
+          img: makeSampleSvgDataUri('Santunan Yatim & Dhuafa', 'Berbagi Paket Sembako & Bingkisan', '#e8c166'),
+          ket: 'Penyaluran bantuan sosial hasil infaq jamaah.'
+        },
+        {
+          id: 3,
+          judul: 'Renovasi Tempat Wudhu',
+          kat: 'Fasilitas',
+          tanggal: '2026-12-19',
+          img: makeSampleSvgDataUri('Pemeliharaan Fasilitas', 'Peningkatan Kenyamanan Ibadah', '#f5d78e'),
+          ket: 'Kerja bakti dan perawatan sarana masjid.'
+        },
+      ],
       kas: [
         { id: 1, tanggal: '2026-12-18', ket: 'Infaq Kotak Amal Sholat Jumat', jenis: 'Pemasukan', nominal: 4850000 },
         { id: 2, tanggal: '2026-12-19', ket: 'Donasi Pembangunan Tempat Wudhu', jenis: 'Pemasukan', nominal: 2500000 },
@@ -805,7 +958,9 @@
 
     let petugasFilter = 'Semua';
     let agendaFilter = 'Semua';
+    let galeriFilter = 'Semua';
     let kasFilter = 'Semua';
+    let uploadedGaleriDataUrl = '';
 
     function saveData(options = {}) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -828,6 +983,7 @@
             petugas: json.data.petugas || [],
             pengurus: json.data.pengurus || [],
             agenda: json.data.agenda || [],
+            galeri: json.data.galeri?.length ? json.data.galeri : state.galeri,
             kas: (json.data.kas || []).map((k) => ({ ...k, nominal: Number(k.nominal) || 0 })),
             banks: json.data.banks || [],
             pesan: json.data.pesan || []
@@ -954,40 +1110,6 @@
       `).join('') : `<p class="col-span-full text-center text-slate-400 py-10">Belum ada jadwal petugas untuk kategori ini.</p>`;
     }
 
-    function renderPengurus() {
-      const levels = [
-        { key: 'Pelindung / Penasehat', label: 'Pelindung & Penasehat', badge: 'bg-gold-500/15 text-emerald-950', card: 'bg-[#faf8f4] border-gold-400/40' },
-        { key: 'Pengurus Inti', label: 'Pengurus Inti (BPH)', badge: 'bg-emerald-950 text-gold-300', card: 'bg-gradient-to-b from-emerald-50/70 to-white border-emerald-200' },
-        { key: 'Bidang / Seksi', label: 'Bidang & Seksi Kemakmuran', badge: 'bg-emerald-100 text-emerald-900', card: 'bg-white border-slate-200/80' }
-      ];
-
-      document.getElementById('pengurus-tree').innerHTML = levels.map((lvl, idx) => {
-        const items = state.pengurus.filter((p) => p.level === lvl.key);
-        if (!items.length) return '';
-        return `
-          <div class="space-y-4">
-            <div class="flex flex-col items-center">
-              ${idx > 0 ? '<div class="w-0.5 h-6 bg-emerald-900/20 -mt-10 mb-4"></div>' : ''}
-              <span class="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider ${lvl.badge}">${lvl.label}</span>
-            </div>
-            <div class="flex flex-wrap justify-center gap-5">
-              ${items.map((p) => `
-                <div class="w-full sm:w-64 rounded-2xl p-5 border ${lvl.card} shadow-sm text-center hover:shadow-md transition">
-                  <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-950 text-gold-400 font-serif font-bold text-lg flex items-center justify-center shadow-md mb-3">
-                    ${getInitials(p.nama)}
-                  </div>
-                  <p class="font-bold text-emerald-950 text-base">${p.nama}</p>
-                  <p class="text-xs font-semibold text-gold-600 mt-1">${p.jabatan}</p>
-                  ${p.hp && p.hp !== '-' ? `<p class="text-[11px] text-slate-500 mt-2 flex items-center justify-center gap-1"><i data-lucide="phone" class="w-3 h-3"></i>${p.hp}</p>` : ''}
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      }).join('');
-      lucide.createIcons();
-    }
-
     function setAgendaFilter(cat) {
       agendaFilter = cat;
       document.querySelectorAll('.agenda-filter-btn').forEach((btn) => {
@@ -1001,7 +1123,6 @@
 
     function renderAgenda() {
       const items = agendaFilter === 'Semua' ? state.agenda : state.agenda.filter((a) => a.kat === agendaFilter);
-      document.getElementById('hero-agenda-count').textContent = state.agenda.length;
       document.getElementById('agenda-list').innerHTML = items.length ? items.map((a) => `
         <article class="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
           <div>
@@ -1034,6 +1155,94 @@
     function closeAgendaModal() {
       const m = document.getElementById('agenda-modal');
       m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    // GALERI PUBLIC & MODAL
+    function setGaleriFilter(cat) {
+      galeriFilter = cat;
+      document.querySelectorAll('.galeri-filter-btn').forEach((btn) => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? 'galeri-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-950 text-white transition'
+          : 'galeri-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 transition';
+      });
+      renderGaleri();
+    }
+
+    function renderGaleri() {
+      document.getElementById('hero-galeri-count').textContent = state.galeri.length;
+      const items = galeriFilter === 'Semua' ? state.galeri : state.galeri.filter((g) => g.kat === galeriFilter);
+      document.getElementById('galeri-list').innerHTML = items.length ? items.slice().reverse().map((g) => `
+        <article onclick="openGaleriModal(${g.id})" class="group cursor-pointer bg-[#faf8f4] rounded-3xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition duration-300 flex flex-col">
+          <div class="relative aspect-[16/10] bg-emerald-950 overflow-hidden">
+            <img src="${g.img}" alt="${g.judul}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-950/85 text-gold-300 backdrop-blur-sm">${g.kat}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] font-semibold text-slate-400">${g.tanggal}</p>
+              <h3 class="font-serif text-lg font-bold text-emerald-950 mt-0.5">${g.judul}</h3>
+              ${g.ket ? `<p class="text-xs text-slate-600 mt-1.5 line-clamp-2">${g.ket}</p>` : ''}
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 mt-4">
+              <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-gold-600"></i> Lihat Foto
+            </span>
+          </div>
+        </article>
+      `).join('') : `<p class="col-span-full text-center text-slate-400 py-10">Belum ada foto kegiatan untuk kategori ini.</p>`;
+      lucide.createIcons();
+    }
+
+    function openGaleriModal(id) {
+      const g = state.galeri.find((x) => x.id === id);
+      if (!g) return;
+      document.getElementById('gmodal-img').src = g.img;
+      document.getElementById('gmodal-img').alt = g.judul;
+      document.getElementById('gmodal-kat').textContent = g.kat;
+      document.getElementById('gmodal-tgl').textContent = g.tanggal;
+      document.getElementById('gmodal-judul').textContent = g.judul;
+      document.getElementById('gmodal-ket').textContent = g.ket || '';
+      const m = document.getElementById('galeri-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      lucide.createIcons();
+    }
+    function closeGaleriModal() {
+      const m = document.getElementById('galeri-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function renderPengurus() {
+      const levels = [
+        { key: 'Pelindung / Penasehat', label: 'Pelindung & Penasehat', badge: 'bg-gold-500/15 text-emerald-950', card: 'bg-white border-gold-400/40' },
+        { key: 'Pengurus Inti', label: 'Pengurus Inti (BPH)', badge: 'bg-emerald-950 text-gold-300', card: 'bg-gradient-to-b from-emerald-50/70 to-white border-emerald-200' },
+        { key: 'Bidang / Seksi', label: 'Bidang & Seksi Kemakmuran', badge: 'bg-emerald-100 text-emerald-900', card: 'bg-white border-slate-200/80' }
+      ];
+
+      document.getElementById('pengurus-tree').innerHTML = levels.map((lvl, idx) => {
+        const items = state.pengurus.filter((p) => p.level === lvl.key);
+        if (!items.length) return '';
+        return `
+          <div class="space-y-4">
+            <div class="flex flex-col items-center">
+              ${idx > 0 ? '<div class="w-0.5 h-6 bg-emerald-900/20 -mt-10 mb-4"></div>' : ''}
+              <span class="px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider ${lvl.badge}">${lvl.label}</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-5">
+              ${items.map((p) => `
+                <div class="w-full sm:w-64 rounded-2xl p-5 border ${lvl.card} shadow-sm text-center hover:shadow-md transition">
+                  <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-950 text-gold-400 font-serif font-bold text-lg flex items-center justify-center shadow-md mb-3">
+                    ${getInitials(p.nama)}
+                  </div>
+                  <p class="font-bold text-emerald-950 text-base">${p.nama}</p>
+                  <p class="text-xs font-semibold text-gold-600 mt-1">${p.jabatan}</p>
+                  ${p.hp && p.hp !== '-' ? `<p class="text-[11px] text-slate-500 mt-2 flex items-center justify-center gap-1"><i data-lucide="phone" class="w-3 h-3"></i>${p.hp}</p>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
     }
 
     function setKasFilter(type) {
@@ -1239,7 +1448,7 @@
     function exportBackupJSON() {
       const payload = {
         app: 'masjid_alhikmah_fatimah_azzahra',
-        version: 3,
+        version: 4,
         exportedAt: new Date().toISOString(),
         data: {}
       };
@@ -1343,6 +1552,7 @@
         petugas: 'Manajemen Petugas Ibadah',
         pengurus: 'Manajemen Pengurus & Struktur DKM',
         agenda: 'Manajemen Agenda Kajian',
+        galeri: 'Manajemen Galeri Kegiatan',
         sholat: 'Pengaturan Jadwal Sholat',
         donasi: 'Manajemen Rekening Donasi',
         pesan: 'Kotak Masuk Pesan & Doa'
@@ -1429,6 +1639,52 @@
     }
     function delAgenda(id) { state.agenda = state.agenda.filter((a) => a.id !== id); saveData(); renderAdmin(); showToast('Agenda dihapus.'); }
 
+    function handleGaleriFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) { uploadedGaleriDataUrl = ''; return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 1000;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          uploadedGaleriDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+          showToast('Foto siap ditambahkan ke galeri.');
+        };
+        img.src = String(reader.result || '');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addGaleri(e) {
+      e.preventDefault();
+      const urlInput = document.getElementById('in-gl-img').value.trim();
+      const imgSrc = uploadedGaleriDataUrl || urlInput;
+      if (!imgSrc) {
+        showToast('Masukkan URL foto atau pilih file gambar terlebih dahulu.');
+        return;
+      }
+      state.galeri.push({
+        id: Date.now(),
+        judul: document.getElementById('in-gl-judul').value.trim(),
+        kat: document.getElementById('in-gl-kat').value,
+        tanggal: document.getElementById('in-gl-tgl').value,
+        img: imgSrc,
+        ket: document.getElementById('in-gl-ket').value.trim()
+      });
+      uploadedGaleriDataUrl = '';
+      e.target.reset();
+      document.getElementById('in-gl-tgl').value = new Date().toISOString().split('T')[0];
+      saveData(); renderAdmin();
+      showToast('Foto kegiatan berhasil ditambahkan ke galeri.');
+    }
+    function delGaleri(id) { state.galeri = state.galeri.filter((g) => g.id !== id); saveData(); renderAdmin(); showToast('Foto galeri dihapus.'); }
+
     function saveSholat(e) {
       e.preventDefault();
       state.sholat = state.sholat.map((s, i) => ({
@@ -1503,6 +1759,20 @@
         </div>
       `).join('');
 
+      document.getElementById('admin-galeri-list').innerHTML = state.galeri.slice().reverse().map((g) => `
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
+          <img src="${g.img}" alt="${g.judul}" class="w-full h-36 object-cover bg-emerald-950" />
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800">${g.kat}</span>
+              <p class="font-bold text-emerald-950 text-sm mt-1.5">${g.judul}</p>
+              <p class="text-[11px] text-slate-400">${g.tanggal}</p>
+            </div>
+            <button onclick="delGaleri(${g.id})" class="mt-3 text-rose-500 hover:underline text-xs font-semibold self-start">Hapus Foto</button>
+          </div>
+        </div>
+      `).join('');
+
       document.getElementById('admin-sholat-inputs').innerHTML = state.sholat.map((s, i) => `
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">${s.name}</label>
@@ -1540,6 +1810,7 @@
       renderPrayer();
       renderPetugas();
       renderAgenda();
+      renderGaleri();
       renderPengurus();
       renderKas();
       renderBanks();
@@ -1550,6 +1821,7 @@
     const todayStr = new Date().toISOString().split('T')[0];
     document.getElementById('in-kas-tgl').value = todayStr;
     document.getElementById('in-pt-tgl').value = todayStr;
+    document.getElementById('in-gl-tgl').value = todayStr;
     renderAll();
     updateClock();
     setInterval(updateClock, 1000);
