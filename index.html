@@ -781,7 +781,7 @@
 
           <!-- TAB: GALERI KEGIATAN -->
           <div id="tab-galeri" class="admin-tab hidden space-y-6">
-            <form onsubmit="addGaleri(event)" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/70 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 items-end">
+            <form id="form-galeri" onsubmit="addGaleri(event)" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/70 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 items-end">
               <div>
                 <label class="block text-xs font-bold text-slate-600 mb-1">Judul Foto Kegiatan</label>
                 <input id="in-gl-judul" type="text" required placeholder="Contoh: Kajian Subuh Bersama" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" />
@@ -801,7 +801,7 @@
               </div>
               <div class="lg:col-span-2">
                 <label class="block text-xs font-bold text-slate-600 mb-1">URL Gambar / Path Repo (atau Upload File di bawah)</label>
-                <input id="in-gl-img" type="text" placeholder="Contoh: galeri/kajian-1.jpg atau https://..." class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" />
+                <input id="in-gl-img" type="text" oninput="updateGaleriPreview()" placeholder="Contoh: galeri/kajian-1.jpg atau https://..." class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-600 mb-1">Upload Foto (Lokal / Kompres)</label>
@@ -811,7 +811,18 @@
                 <label class="block text-xs font-bold text-slate-600 mb-1">Keterangan Singkat</label>
                 <input id="in-gl-ket" type="text" placeholder="Catatan singkat kegiatan..." class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" />
               </div>
-              <button type="submit" class="sm:col-span-2 lg:col-span-3 py-2.5 rounded-xl bg-emerald-950 text-white font-semibold text-sm hover:bg-emerald-850 transition">+ Tambah Foto ke Galeri</button>
+              <div id="galeri-preview-box" class="hidden sm:col-span-2 lg:col-span-3 flex items-center gap-4 p-3 rounded-2xl bg-[#faf8f4] border border-slate-200">
+                <img id="galeri-preview-img" src="" alt="Preview Foto" class="w-28 h-20 object-cover rounded-xl bg-emerald-950 shrink-0" />
+                <div class="min-w-0 flex-1">
+                  <p class="text-xs font-bold text-emerald-950">Preview Foto Kegiatan</p>
+                  <p id="galeri-preview-info" class="text-[11px] text-slate-500 truncate mt-0.5"></p>
+                </div>
+                <button type="button" onclick="resetGaleriInput()" class="px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-300 transition">Bersihkan</button>
+              </div>
+              <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap gap-2.5">
+                <button type="submit" class="flex-1 min-w-[200px] py-2.5 rounded-xl bg-emerald-950 text-white font-semibold text-sm hover:bg-emerald-850 transition">+ Tambah Foto ke Galeri</button>
+                <button type="button" onclick="resetGaleriInput()" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm hover:bg-slate-200 transition">Reset Input</button>
+              </div>
             </form>
             <div id="admin-galeri-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
           </div>
@@ -860,7 +871,7 @@
     const BACKUP_KEYS = ['sholat', 'petugas', 'pengurus', 'agenda', 'galeri', 'kas', 'banks', 'pesan'];
 
     // Isi dengan URL Web App hasil deploy Kode.gs
-    const API_URL = 'https://script.google.com/macros/s/AKfycbzVvg8RpLKWbePgUsOyKUoec7rH5or7J5YvlmPHRc4zjE0CzsXT8raXtA95A5zyibGg/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzcdat0bJt9CxgzvQTSwdMdGVit3UPsqWNBZobdvi2UHlz4J0rBjCDRU4jdFpUH-qvb/exec';
     const API_TOKEN = ''; // Samakan dengan WRITE_TOKEN di Kode.gs jika dipakai
 
     function makeSampleSvgDataUri(title, subtitle, accent) {
@@ -1639,9 +1650,44 @@
     }
     function delAgenda(id) { state.agenda = state.agenda.filter((a) => a.id !== id); saveData(); renderAdmin(); showToast('Agenda dihapus.'); }
 
+    function renderGaleriPreview(src, label) {
+      const box = document.getElementById('galeri-preview-box');
+      const img = document.getElementById('galeri-preview-img');
+      const info = document.getElementById('galeri-preview-info');
+      if (!box || !img || !info) return;
+      if (src) {
+        img.src = src;
+        info.textContent = label || src;
+        box.classList.remove('hidden');
+      } else {
+        img.src = '';
+        info.textContent = '';
+        box.classList.add('hidden');
+      }
+    }
+
+    function updateGaleriPreview() {
+      if (uploadedGaleriDataUrl) return;
+      const urlInput = document.getElementById('in-gl-img').value.trim();
+      renderGaleriPreview(urlInput, urlInput ? `URL/Path: ${urlInput}` : '');
+    }
+
+    function resetGaleriInput() {
+      uploadedGaleriDataUrl = '';
+      const form = document.getElementById('form-galeri');
+      if (form) form.reset();
+      const tgl = document.getElementById('in-gl-tgl');
+      if (tgl) tgl.value = new Date().toISOString().split('T')[0];
+      renderGaleriPreview('', '');
+    }
+
     function handleGaleriFileUpload(event) {
       const file = event.target.files && event.target.files[0];
-      if (!file) { uploadedGaleriDataUrl = ''; return; }
+      if (!file) {
+        uploadedGaleriDataUrl = '';
+        updateGaleriPreview();
+        return;
+      }
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
@@ -1654,6 +1700,7 @@
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
           uploadedGaleriDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+          renderGaleriPreview(uploadedGaleriDataUrl, `File: ${file.name} (${canvas.width}x${canvas.height}px)`);
           showToast('Foto siap ditambahkan ke galeri.');
         };
         img.src = String(reader.result || '');
@@ -1677,9 +1724,7 @@
         img: imgSrc,
         ket: document.getElementById('in-gl-ket').value.trim()
       });
-      uploadedGaleriDataUrl = '';
-      e.target.reset();
-      document.getElementById('in-gl-tgl').value = new Date().toISOString().split('T')[0];
+      resetGaleriInput();
       saveData(); renderAdmin();
       showToast('Foto kegiatan berhasil ditambahkan ke galeri.');
     }
